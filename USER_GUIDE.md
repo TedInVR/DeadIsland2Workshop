@@ -31,7 +31,7 @@ Workshop is a free, independent experimental hobby project maintained by TedInVR
 
 With appreciation to Sony/PlayStation, PLAION/Deep Silver/Dambuster/Fishlabs, the community and dependency authors. Workshop is not affiliated with or endorsed by them. See [the agreement](USAGE_TERMS.md), [credits](CREDITS.md), [third-party notices](THIRD_PARTY_NOTICES.md) and [licensing review](LICENSING_REVIEW.md). The technical review identified no bundled Sony SDK, firmware or console keys; this is a limited review, not certification. Redistribution permission for the referenced catalog tables remains unverified. Attribution alone is not permission.
 
-Workshop edits weapons inside a **decrypted PS4 Dead Island 2 save**, including compressed GarlicSaves results, the newer observed post-game save revision, and uncompressed Save Wizard exports. Version 0.23.0 is a preview. Structural checks have passed; PS4 in-game testing remains necessary.
+Workshop edits weapons inside a **decrypted PS4 Dead Island 2 save**, including compressed GarlicSaves results, the newer observed post-game save revision, and uncompressed Save Wizard exports. Version 0.24.0 is a preview. Structural checks have passed; PS4 in-game testing remains necessary.
 
 ## Install or update
 
@@ -136,7 +136,7 @@ The copy is a snapshot: later edits to the source do not automatically change th
 
 The **Slots after export** panel above the weapon list shows used / total slots and free space. Choose a location to see its counter, or use All inventories & lockers for a breakdown. Creation and duplication destination choices also show these counts. Queued creations/duplicates use slots and staged deletions release them immediately in the counters; replacement uses the same slot.
 
-Workshop uses limits of **16 carried weapons** and **64 shared locker weapons**, with regular and NG+ lockers counted separately. Special Bare Hands/Fury Fists records do not consume these counters. Unclaimed Property shows a weapon count with **limit unverified** and is not a creation destination. The app does not increase the game's capacity.
+Workshop uses limits of **16 carried weapons** and **64 shared locker weapons**, with regular and NG+ lockers counted separately. Special Bare Hands/Fury Fists records do not consume these counters. Both **Shared Unclaimed Property — Regular** and **Shared Unclaimed Property — New Game Plus** are creation and duplication destinations when their collections exist in the opened save, even when empty. They show a weapon count with **limit unverified**; Workshop does not apply the locker’s 64-slot limit to them. Up to 256 new weapons can be queued per export across all destinations; this is an editor limit, not a verified in-game capacity. The app does not increase the game's capacity.
 
 ## Apply or remove one perk across many weapons
 
@@ -188,7 +188,7 @@ The catalog contains base-game and DLC weapon variants and additional types foun
 
 Select a weapon and choose **Delete Weapon** near the top of its details. The list marks it for deletion and the button becomes **Undo Delete**. Undo restores it before export. Marking a weapon for deletion discards its other staged edits.
 
-Deleting a weapon immediately frees its slot for a creation in the same export. Existing overfilled inventories are preserved, but enough deletions are needed to bring the final total within the configured limits: 16 carried weapons or 64 locker weapons. Creation in Unclaimed Property is unavailable.
+Deleting a weapon immediately frees its slot for a creation in the same export. Existing overfilled inventories are preserved, but enough deletions are needed to bring the final total within the configured limits: 16 carried weapons or 64 locker weapons. Creation and duplication in Unclaimed Property are available separately for Regular and New Game Plus. Their in-game capacity remains unverified.
 
 When a carried weapon is deleted, its character's matching shortcut assignment is removed if no surviving weapon uses the same persistent ID. Other characters' copies remain untouched.
 
@@ -244,7 +244,7 @@ PSN targets come from your local profile names and accounts found on drives. Reg
 
 ## PS4 encryption and Save Wizard
 
-Workshop 0.23.0 includes a **GarlicSaves connection preview**. The cryptographic processing takes place on GarlicSaves’ remote console workers. It is not offline decryption on the Mac or PC, and does not need Save Wizard for the proposed online workflow. Compressed Dead Island 2 package parsing, edit/recompression and companion-file preservation are tested locally; The user has confirmed a successful console import after the ownership correction. Normal-ammo restoration still requires an in-game check; the existing Save Wizard workflow remains available.
+Workshop 0.24.0 includes a **GarlicSaves connection preview**. The cryptographic processing takes place on GarlicSaves’ remote console workers. It is not offline decryption on the Mac or PC, and does not need Save Wizard for the proposed online workflow. Compressed Dead Island 2 package parsing, edit/recompression and companion-file preservation are tested locally; The user has confirmed a successful console import after the ownership correction. Normal-ammo restoration still requires an in-game check; the existing Save Wizard workflow remains available.
 
 ### Connect and decrypt
 
@@ -322,7 +322,7 @@ Versions through 0.9.0 queued downloads for the 15-minute background agent and d
 
 ## Post-game format compatibility
 
-Version 0.23.0 accepts both observed save revisions and treats the first header field as the game build number. It does not replace that field with an older build. Compression/checksum, section boundaries and property schemas remain validated. No-edit exports are byte-identical; edited saves retain the complete original header. If a future revision is unknown, the downloaded ZIP remains available for diagnosis.
+Version 0.24.0 accepts both observed save revisions and treats the first header field as the game build number. It does not replace that field with an older build. Compression/checksum, section boundaries and property schemas remain validated. No-edit exports are byte-identical; edited saves retain the complete original header. If a future revision is unknown, the downloaded ZIP remains available for diagnosis.
 
 ## Restart story after the prologue
 

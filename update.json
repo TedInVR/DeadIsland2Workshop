@@ -1,6 +1,6 @@
 {
-  "version": "0.23.0",
-  "path": "downloads/Dead-Island-2-Workshop-Mac-0.23.0.zip",
-  "sha256": "ffdf9fdb52fb5f5e91e9e211ccbc4905ed2b2ec5146a66eed629e743e7f3521d",
-  "notes": "Post-prologue story restart using privately remembered Regular/NG+ dumpster checkpoints; no permanent donor character required. Keeps levels and inventory, resets mission counters and preserves totals. Console testing remains necessary."
+  "version": "0.24.0",
+  "path": "downloads/Dead-Island-2-Workshop-Mac-0.24.0.zip",
+  "sha256": "db1781411eca0f8d1b74f864fa82bf0ad70f368dd1afb1da4e6326daed78bf18",
+  "notes": "Create or duplicate weapons directly into Shared Unclaimed Property for Regular or New Game Plus. Existing records are preserved; capacity remains labeled unverified. Backpack and locker limits are unchanged."
 }

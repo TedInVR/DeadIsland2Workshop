@@ -1,3 +1,9 @@
+# Version 0.24.0 — 2 December 2026
+
+- Add Shared Unclaimed Property — Regular and Shared Unclaimed Property — New Game Plus to Create Weapon and Duplicate destinations when present in the opened save, including empty collections.
+- Preserve the selected mode and all existing weapon records. Do not apply the locker capacity to Unclaimed Property; display its capacity as unverified. Keep 16-slot backpack, 64-slot locker and 256-new-weapons-per-export checks.
+- Add synthetic save and interface regressions for creation, duplication, mode isolation, empty collections, counts and export limits. Console behavior of newly created Unclaimed Property weapons still needs a user test.
+
 # Version 0.23.0 — 4 November 2026
 
 - Replace the disabled campaign-clearing reset with initialized post-prologue starting points captured privately from a verified dumpster save. Store Regular and NG+ separately for each game build and retain across restarts; no donor picker or permanent unused character required.

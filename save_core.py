@@ -270,11 +270,11 @@ class Save:
     def info(self):
         wc,pc=self.catalogs();dest=[]
         for ar in self.arrays:
-            if ar['kind'] not in ('Stash','StashNewGamePlus','DIInventory'):continue
+            if ar['kind'] not in ('Stash','StashNewGamePlus','DIInventory','LostAndFound','LostAndFoundNewGamePlus'):continue
             if ar['kind']!='DIInventory' and self.sections[ar['section']]['name']!='Account':continue
             count=sum(w.info()['editable'] for w in ar['weapons'])
-            cap=16 if ar['kind']=='DIInventory' else 64
-            dest.append(dict(key=ar['key'],name=ar['group'],count=count,capacity=cap,free=max(0,cap-count)))
+            cap=16 if ar['kind']=='DIInventory' else None if ar['kind'].startswith('LostAndFound') else 64
+            dest.append(dict(key=ar['key'],name=ar['group'],count=count,capacity=cap,free=None if cap is None else max(0,cap-count)))
         containers=[dict(key=a['key'],name=a['group'],profile_id=self.sections[a['section']].get('profile',{}).get('id'),count=sum(w.info()['editable'] for w in a['weapons']),capacity=next((d['capacity'] for d in dest if d['key']==a['key']),None)) for a in self.arrays if a['weapons'] or any(d['key']==a['key'] for d in dest)]
         return dict(story=story_editor.info(self),ammo_catalog=character_editor.AMMO,ammo_groups=[dict(key=a["key"],name=a["group"]) for a in self.resource_arrays if a["kind"]=="DIInventory" and a["profile_id"]],resource_groups=character_editor.info(self),ammo=[{k:v for k,v in a.items() if k not in ('field','section')} for a in self.ammo],containers=containers,sha=self.sha,bytes=len(self.b),weapons=[w.info() for w in self.weapons if '/Weapons/' in w.path],catalog=pc,weapon_catalog=wc,destinations=dest,profiles=self.profiles)
     def duplicate_record(self,request):
@@ -346,13 +346,13 @@ class Save:
         destinations={d["key"]:d for d in self.info()["destinations"]}
         for ar in self.arrays:
             if ar['key'] in destinations:
-                d=destinations[ar['key']];removed=sum(w.idx in deleted for w in ar['weapons']);d['free']=max(0,d['capacity']-d['count']+removed)
+                d=destinations[ar['key']];removed=sum(w.idx in deleted for w in ar['weapons']);d['free']=None if d['capacity'] is None else max(0,d['capacity']-d['count']+removed)
         for request in additions:
             if not isinstance(request,dict) or set(request)-{'destination','path','level','rarity','perks','clone_source','durability'}:raise FormatError("Invalid weapon request")
             dest=request.get("destination")
             if dest not in destinations:raise FormatError("Invalid weapon destination")
             bucket=created.setdefault(dest,[])
-            if len(bucket)>=destinations[dest]["free"]:raise FormatError("No free weapon slots in "+destinations[dest]["name"])
+            if destinations[dest]['free'] is not None and len(bucket)>=destinations[dest]["free"]:raise FormatError("No free weapon slots in "+destinations[dest]["name"])
             bucket.append(self.create_record(request))
         if not isinstance(changes,dict):raise FormatError('Invalid edit set')
         known={str(w.idx) for w in self.weapons}

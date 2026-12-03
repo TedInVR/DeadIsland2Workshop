@@ -21,3 +21,7 @@ A live-console test of 0.22.0 showed completed progress bars and New Game instea
 ## Post-tutorial reset replacement
 
 The supplied Regular and NG+ dumpster checkpoints have mission one complete, mission two active at ObjectiveDisplayIndex 4, its hard checkpoint OBJ_Main01_08a_Cutscene_TheThanksIGet, and a nonempty saved Bel-Air location. Capture only this initialized checkpoint into private per-game-build, per-mode local storage, excluding identity/level/inventory. Do not bundle personal checkpoints. Users must not have to keep donor characters unused. Reset named Main/Side/TertiaryMissionsCompleted counters but preserve *_Total denominators and unrelated character statistics. File checks are distinct from console validation on another character.
+
+## Unclaimed Property creation
+
+Creation and duplication may target the existing Account LostAndFound and LostAndFoundNewGamePlus arrays, including empty arrays. Keep their capacity unknown (null); do not impose the 64-slot locker limit or advertise an unlimited in-game capacity. Retain the 256-new-weapons-per-export guard and normal backpack/locker limits. Preserve mode and all existing records. Synthetic serializer/UI tests are separate from a live-console test.

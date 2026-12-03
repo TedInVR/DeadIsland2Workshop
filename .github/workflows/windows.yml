@@ -20,6 +20,9 @@ on:
       - 'test_presets.py'
       - 'test_durability_references.py'
       - 'test_weapon_paste.py'
+      - 'test_unclaimed_creation.py'
+      - 'test_unclaimed_ui.cjs'
+      - 'package.json'
       - 'garlic_service.py'
       - 'credential_store.py'
       - 'ps4_backups.py'
@@ -58,7 +61,14 @@ jobs:
       - name: Install build dependencies
         run: python -m pip install -r requirements-windows.txt
       - name: Test desktop file operations
-        run: python -m unittest test_story_editor.py test_windows.py test_backups.py test_save_browser.py test_garlic_service.py test_ownership.py test_finalize.py test_ammo_refill.py test_credentials.py test_legal.py test_presets.py test_durability_references.py test_weapon_paste.py test_compression.py test_license_bundle.py test_ps4_backups.py test_ps4_service.py -v
+        run: python -m unittest test_unclaimed_creation.py test_story_editor.py test_windows.py test_backups.py test_save_browser.py test_garlic_service.py test_ownership.py test_finalize.py test_ammo_refill.py test_credentials.py test_legal.py test_presets.py test_durability_references.py test_weapon_paste.py test_compression.py test_license_bundle.py test_ps4_backups.py test_ps4_service.py -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Unclaimed Property destination interface checks
+        run: |
+          npm install --ignore-scripts --no-package-lock
+          node test_unclaimed_ui.cjs
       - name: Build Windows executable
         run: python build_windows.py
       - name: Smoke-test the bundled executable
