@@ -1,4 +1,4 @@
-DEAD ISLAND 2 WORKSHOP FOR MAC 0.24.0
+DEAD ISLAND 2 WORKSHOP FOR MAC 0.24.1
 
 Quit Workshop, extract this package, and double-click Install.command.
 It updates /Applications/Dead Island 2 Workshop.app and opens the same app.
@@ -13,7 +13,7 @@ Review & Export saves a separate copy. Import that copy through Save Wizard.
 Optional GarlicSaves online decryption/re-encryption is available as a connection preview. Live game-data compatibility and console round-trip testing remain pending.
 Test one change on PS4 and keep your original backup.
 
-Updates: https://github.com/TedInVR/DeadIsland2WorkshopForMac
+Updates: https://github.com/TedInVR/DeadIsland2Workshop
 Downloads from the public repository do not require a GitHub login.
 Automatic checks require authenticated GitHub CLI (gh) access on this Mac.
 They run every 15 minutes with the app closed and leave it closed after updating.
@@ -46,3 +46,5 @@ Save as Preset stores the current mod/perk set locally between launches. Choose 
 0.24.0: Restart Story uses a privately remembered, initialized dumpster checkpoint for the selected mode and game build. Open the checkpoint save once, then reset characters without keeping unused donors. Preserves levels, weapons, inventory, skills and other character state; adjusts mission counters while retaining totals. Transferred-character gameplay still requires a console check.
 
 0.24.0: Create or duplicate directly into Shared Unclaimed Property — Regular or New Game Plus. Capacity remains unverified; existing backpack and locker limits remain in force.
+
+The project is now at https://github.com/TedInVR/DeadIsland2Workshop for both Mac and Windows. GitHub redirects the previous repository address.

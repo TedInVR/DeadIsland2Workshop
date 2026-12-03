@@ -12,7 +12,7 @@ Windows 10/11 x64. Uses the same save reader, editor, catalog, duplication, batc
 
 ## Download and install
 
-1. Download **Dead-Island-2-Workshop-Windows-Latest.zip** from [GitHub Releases](https://github.com/TedInVR/DeadIsland2WorkshopForMac/releases/latest).
+1. Download **Dead-Island-2-Workshop-Windows-Latest.zip** from [GitHub Releases](https://github.com/TedInVR/DeadIsland2Workshop/releases/latest).
 2. Right-click the ZIP and choose **Extract All**.
 3. In the extracted folder, double-click **Install-Windows.cmd**. It installs under your own LocalAppData Programs folder and creates Desktop and Start menu shortcuts. No administrator access or separate Python installation is needed for the packaged app.
 

@@ -21,7 +21,7 @@ final class Workshop: NSObject, NSApplicationDelegate, WKScriptMessageHandler, W
     var queuedVersion = ""
     var updateHandoffStarted = false
     var reopenAfterUpdate = false
-    let version = Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "0.24.0"
+    let version = Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "0.24.1"
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.regular)
         let support = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/Dead Island 2 Workshop", isDirectory: true)
@@ -129,10 +129,10 @@ final class Workshop: NSObject, NSApplicationDelegate, WKScriptMessageHandler, W
     }
     @objc func userGuide(){
         if let path=Bundle.main.url(forResource:"User-Guide",withExtension:"html"){NSWorkspace.shared.open(path)}
-        else{NSWorkspace.shared.open(URL(string:"https://github.com/TedInVR/DeadIsland2WorkshopForMac/blob/main/USER_GUIDE.md")!)}
+        else{NSWorkspace.shared.open(URL(string:"https://github.com/TedInVR/DeadIsland2Workshop/blob/main/USER_GUIDE.md")!)}
     }
     @objc func encryptionInfo(){web.evaluateJavaScript("window.openService()",completionHandler:nil)}
-    @objc func downloadUpdates(){NSWorkspace.shared.open(URL(string:"https://github.com/TedInVR/DeadIsland2WorkshopForMac/blob/main/downloads/Dead-Island-2-Workshop-Mac-Latest.zip?raw=true")!)}
+    @objc func downloadUpdates(){NSWorkspace.shared.open(URL(string:"https://github.com/TedInVR/DeadIsland2Workshop/blob/main/downloads/Dead-Island-2-Workshop-Mac-Latest.zip?raw=true")!)}
     @objc func toggleAutomaticUpdates(){
         let enabled = !automaticUpdatesEnabled()
         runUpdater(enabled ? "--enable":"--disable"){obj in

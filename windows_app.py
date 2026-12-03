@@ -9,7 +9,7 @@ import legal_state
 import subprocess
 
 ROOT=Path(__file__).resolve().parent
-RELEASES='https://github.com/TedInVR/DeadIsland2WorkshopForMac/releases/latest'
+RELEASES='https://github.com/TedInVR/DeadIsland2Workshop/releases/latest'
 
 def version():
     import plistlib

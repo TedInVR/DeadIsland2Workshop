@@ -25,7 +25,7 @@ With appreciation to Sony/PlayStation, PLAION/Deep Silver/Dambuster/Fishlabs, th
 
 A **Dead Island 2 save editor** for characters, cash, materials, consumables and weapons, plus named backups and optional GarlicSaves tools for PS4 save containers from other games.
 
-[Windows download](https://github.com/TedInVR/DeadIsland2WorkshopForMac/releases/latest/download/Dead-Island-2-Workshop-Windows-Latest.zip) · [Windows guide](README-WINDOWS.md) · [Download the latest Mac installer](https://github.com/TedInVR/DeadIsland2WorkshopForMac/blob/main/downloads/Dead-Island-2-Workshop-Mac-Latest.zip?raw=true) · [User guide](USER_GUIDE.md) · [Version history](CHANGELOG.md)
+[Windows download](https://github.com/TedInVR/DeadIsland2Workshop/releases/latest/download/Dead-Island-2-Workshop-Windows-Latest.zip) · [Windows guide](README-WINDOWS.md) · [Download the latest Mac installer](https://github.com/TedInVR/DeadIsland2Workshop/blob/main/downloads/Dead-Island-2-Workshop-Mac-Latest.zip?raw=true) · [User guide](USER_GUIDE.md) · [Version history](CHANGELOG.md)
 
 ## Install on Mac
 
@@ -70,7 +70,7 @@ The public repository supports direct downloads without authentication. If you m
 
 ## Preview status
 
-Version **0.24.0**. Save serialization and interface regression tests passed; the native 0.1.0 installer/window was tested by the user. The user has reported opening/exporting from the Mac app and completing a Save Wizard import. New controls and their in-game effects still need testing on the Mac/PS4.
+Version **0.24.1**. Save serialization and interface regression tests passed; the native 0.1.0 installer/window was tested by the user. The user has reported opening/exporting from the Mac app and completing a Save Wizard import. New controls and their in-game effects still need testing on the Mac/PS4.
 
 Workshop offers an opt-in **GarlicSaves connection preview** for online PS4 decryption/re-encryption, alongside the existing Save Wizard workflow. Enter a worker key locally; selected saves are sent only after confirmation. Actual GarlicSaves output compatibility and a PS4 console round trip still need live testing. See [PS4 encryption](USER_GUIDE.md#ps4-encryption-and-save-wizard).
 
@@ -99,3 +99,5 @@ Version 0.16.0 adds the final highlighted **Finalize and Re-encrypt** action, ba
 0.24.0: Restart Story uses a privately remembered, initialized dumpster checkpoint for the selected mode and game build. Open the checkpoint save once, then reset characters without keeping unused donors. Preserves levels, weapons, inventory, skills and other character state; adjusts mission counters while retaining totals. Transferred-character gameplay still requires a console check.
 
 0.24.0: Create or duplicate directly into Shared Unclaimed Property — Regular or New Game Plus. Capacity remains unverified; existing backpack and locker limits remain in force.
+
+The project is now at https://github.com/TedInVR/DeadIsland2Workshop for both Mac and Windows. GitHub redirects the previous repository address.

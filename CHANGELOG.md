@@ -1,3 +1,8 @@
+# Version 0.24.1 — 3 December 2026
+
+- Rename the GitHub repository to TedInVR/DeadIsland2Workshop to reflect both Mac and Windows support. Update updater, download, release and guide links to the new address.
+- Keep the application identity, local settings, credentials, presets and backups unchanged. Existing installation links use GitHub’s repository redirect.
+
 # Version 0.24.0 — 2 December 2026
 
 - Add Shared Unclaimed Property — Regular and Shared Unclaimed Property — New Game Plus to Create Weapon and Duplicate destinations when present in the opened save, including empty collections.

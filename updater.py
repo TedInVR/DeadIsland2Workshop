@@ -2,7 +2,7 @@
 """GitHub updater. No embedded credentials; optional existing gh login for private repos."""
 import argparse,fcntl,hashlib,json,os,plistlib,re,shutil,subprocess,sys,tempfile,time,urllib.request,urllib.error,zipfile
 from pathlib import Path
-REPO='TedInVR/DeadIsland2WorkshopForMac'
+REPO='TedInVR/DeadIsland2Workshop'
 BRANCH='main'
 SUPPORT=Path.home()/'Library/Application Support/Dead Island 2 Workshop'
 APP=Path('/Applications/Dead Island 2 Workshop.app')
