@@ -20,6 +20,12 @@ Alternatively, run **Dead Island 2 Workshop.exe** inside the extracted **Dead Is
 
 The app uses Microsoft Edge WebView2 Runtime. Windows normally already has it; if startup reports that it is missing, install the [Microsoft Evergreen WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). This preview is not code-signed, so Windows may display an unknown-publisher warning.
 
+## First-time setup
+
+After installation, accept the first-use agreement. **Guide Me** then opens automatically. Choose **Decrypt my USB save with GarlicSaves** for a three-page account/key setup: open the website and sign in or create an account, generate your own Worker Key on **Contribute**, then paste it into Workshop and click **Save and Test Key**. The key is remembered securely in Windows Credential Manager. **Choose USB Save** continues into decryption, editing and finalization. Existing users can reopen this through **Help → GarlicSaves Account & Key Setup** or **Guide Me**. No new startup popup interrupts existing users.
+
+The key test sends no save file and does not establish permission to submit jobs. GarlicSaves currently requires administrators to enable **general save-job API access** for new keys. If job submission is denied, ask GarlicSaves to enable it. If you use Save Wizard instead, choose that path in Guide Me; no GarlicSaves account is needed for that workflow.
+
 ## Use
 
 **USB Saves…** finds PS4 Dead Island 2 saves on connected removable/fixed drive roots. Edit profile names in that list or import your private JSON mappings; names stay on this computer and the PS4 folders stay unchanged. Encrypted pairs are listed but still need a separate decryption workflow.

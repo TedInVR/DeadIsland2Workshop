@@ -161,7 +161,8 @@ class Client:
                 if len(raw)>(LIMIT if binary else 1024*1024):raise ServiceError('Service response exceeds the size limit.')
                 return raw if binary else json.loads(raw)
         except error.HTTPError as e:
-            if e.code in (401,403):raise ServiceError('GarlicSaves rejected this worker key. Check the key and that it is active.') from None
+            if e.code==401:raise ServiceError('GarlicSaves rejected this worker key. Check the key and that it is active.') from None
+            if e.code==403:raise ServiceError('GarlicSaves denied access. Check your worker key. If it is valid, ask GarlicSaves administrators to enable general save-job API access for this key.') from None
             if e.code==429:raise ServiceError('GarlicSaves is busy or rate-limiting requests. Please try later.') from None
             raise ServiceError('GarlicSaves returned HTTP '+str(e.code)+'. Check the job on the GarlicSaves website.') from None
         except (error.URLError,TimeoutError,OSError):raise ServiceError('Could not reach GarlicSaves. Check your internet connection and service availability.') from None
@@ -169,7 +170,7 @@ class Client:
     def test(self):
         value=self.call('/jobs')
         if not isinstance(value,list):raise ServiceError('Unexpected connection-test response.')
-        return {'message':'Connected to GarlicSaves. The worker key was accepted. No save files were sent.'}
+        return {'message':'Connected to GarlicSaves. The worker key was accepted. No save files were sent. This connection test does not confirm permission to submit jobs; new keys may need general save-job API access enabled by GarlicSaves administrators.'}
     def submit(self,operation,files,account=None):
         boundary='Workshop'+uuid.uuid4().hex;chunks=[]
         fields={'operation':operation}

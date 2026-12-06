@@ -26,4 +26,5 @@ foreach ($folder in @([Environment]::GetFolderPath('Desktop'), (Join-Path $env:A
     $link.Save()
 }
 Write-Host "Installed: $target"
+Write-Host "Next: accept the first-use agreement, then choose Guide Me for GarlicSaves account/key setup or the Save Wizard workflow."
 Start-Process (Join-Path $target 'Dead Island 2 Workshop.exe')

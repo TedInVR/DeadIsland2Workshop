@@ -21,7 +21,7 @@ final class Workshop: NSObject, NSApplicationDelegate, WKScriptMessageHandler, W
     var queuedVersion = ""
     var updateHandoffStarted = false
     var reopenAfterUpdate = false
-    let version = Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "0.24.1"
+    let version = Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "0.25.0"
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.regular)
         let support = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/Dead Island 2 Workshop", isDirectory: true)
@@ -93,6 +93,8 @@ final class Workshop: NSObject, NSApplicationDelegate, WKScriptMessageHandler, W
         edit.addItem(withTitle:"Paste", action:#selector(NSText.paste(_:)), keyEquivalent:"v")
         edit.addItem(withTitle:"Select All", action:#selector(NSText.selectAll(_:)), keyEquivalent:"a")
         let helpItem=NSMenuItem();bar.addItem(helpItem);let help=NSMenu(title:"Help");helpItem.submenu=help
+        help.addItem(withTitle:"Getting Started / Guide Me", action:#selector(guidedSetup), keyEquivalent:"").target=self
+        help.addItem(withTitle:"GarlicSaves Account & Key Setup", action:#selector(garlicSetup), keyEquivalent:"").target=self
         help.addItem(withTitle:"Usage Agreement & Risks", action:#selector(usageTerms), keyEquivalent:"").target=self
         help.addItem(withTitle:"Credits & Licenses", action:#selector(credits), keyEquivalent:"").target=self
         help.addItem(withTitle:"Open Backup Folder", action:#selector(openBackups), keyEquivalent:"").target=self
@@ -131,6 +133,8 @@ final class Workshop: NSObject, NSApplicationDelegate, WKScriptMessageHandler, W
         if let path=Bundle.main.url(forResource:"User-Guide",withExtension:"html"){NSWorkspace.shared.open(path)}
         else{NSWorkspace.shared.open(URL(string:"https://github.com/TedInVR/DeadIsland2Workshop/blob/main/USER_GUIDE.md")!)}
     }
+    @objc func guidedSetup(){web.evaluateJavaScript("window.openGuide()",completionHandler:nil)}
+    @objc func garlicSetup(){web.evaluateJavaScript("window.openSetup()",completionHandler:nil)}
     @objc func encryptionInfo(){web.evaluateJavaScript("window.openService()",completionHandler:nil)}
     @objc func downloadUpdates(){NSWorkspace.shared.open(URL(string:"https://github.com/TedInVR/DeadIsland2Workshop/blob/main/downloads/Dead-Island-2-Workshop-Mac-Latest.zip?raw=true")!)}
     @objc func toggleAutomaticUpdates(){
@@ -278,6 +282,11 @@ final class Workshop: NSObject, NSApplicationDelegate, WKScriptMessageHandler, W
     func userContentController(_ userContentController:WKUserContentController,didReceive message:WKScriptMessage){
         guard let body=message.body as? [String:Any] else{return}
         if body["action"] as? String == "declineAgreement"{allowTermination=true;NSApp.terminate(nil);return}
+        if body["action"] as? String == "setupSite",let page=body["page"] as? String {
+            let links=["home":"https://garlicsaves.com/","contribute":"https://garlicsaves.com/contribute"]
+            if let value=links[page],let url=URL(string:value){NSWorkspace.shared.open(url)}
+            return
+        }
         if body["action"] as? String == "credits"{credits();return}
         if body["action"] as? String == "rememberSource",let path=body["path"] as? String {sourcePaths.insert(URL(fileURLWithPath:path).resolvingSymlinksInPath().standardizedFileURL.path);return}
         if body["action"] as? String == "revealSource",let path=body["path"] as? String {NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath:path)]);return}

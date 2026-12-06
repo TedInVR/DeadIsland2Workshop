@@ -1,5 +1,21 @@
 <!doctype html><html><head><meta charset="utf-8"><title>Workshop User Guide</title><style>body{max-width:960px;margin:40px auto;padding:0 28px;background:#101618;color:#e7f0ed;font:16px/1.6 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}</style></head><body><pre># Dead Island 2 Workshop for Mac — User Guide
 
+## First-time setup on Windows or Mac
+
+The Windows installer installs Workshop, creates shortcuts, and opens the app. After the first-use agreement, **Guide Me** automatically offers two paths: GarlicSaves or an already-decrypted Save Wizard export. Returning users are not interrupted on startup. Reopen **Guide Me**, **Help → Getting Started / Guide Me**, or **Help → GarlicSaves Account &amp; Key Setup** at any time.
+
+For GarlicSaves, the setup has three short pages:
+
+1. **Account:** click **Open GarlicSaves Website**, create your own account or sign in in your normal browser, then return to Workshop. Your website password is never entered into Workshop.
+2. **Worker key:** click **Open Contribute Page**, generate your own Worker Key and copy it. This is different from your website password. Do not share or borrow keys.
+3. **Save the key:** paste it into Workshop and click **Save and Test Key**. It is remembered securely in Windows Credential Manager or macOS Keychain; the input clears after successful storage. No save is uploaded during this test. Choose **Choose USB Save** to continue, then select your PSN profile’s PS4-format save and decrypt it. The regular Guide Me flow continues through editing, Finalize and Re-encrypt, and copying the save back to the console.
+
+A saved key is recognized when reopening setup; it does not need to be pasted again. **Do This Later** closes the setup. Save Wizard users can choose **Use Save Wizard Instead** on the account page, or choose their separate export/import workflow in Guide Me.
+
+**Key acceptance is not job permission.** GarlicSaves currently documents that app/API job creation is disabled by default for new keys. If submission is denied, ask GarlicSaves administrators to enable **general save-job API access** for your key. The connection test checks authentication and connectivity only; it cannot prove permission to submit jobs. Website uploads have separate access. Reference: https://github.com/earthonion/HTOS-web/blob/main/API.md
+
+Workshop edits PS4-format Dead Island 2 saves, including saves for the PS4 game played on PS5. Installing Workshop on a PC does not make native PC-game or native PS5 saves compatible. Copy the PS4 saved data from your console to USB, then connect that drive to your computer. No console-worker software needs to be installed to use the GarlicSaves service as a customer.
+
 ## Simpler editing and guided workflow
 
 - **Guide Me** at the top walks through opening/decryption, editing and finishing. GarlicSaves uses the verified Finalize and Re-encrypt workflow. Save Wizard users export an edited copy and return to Save Wizard on Windows for import/re-encryption; Workshop cannot verify that external step.
@@ -31,7 +47,7 @@ Workshop is a free, independent experimental hobby project maintained by TedInVR
 
 With appreciation to Sony/PlayStation, PLAION/Deep Silver/Dambuster/Fishlabs, the community and dependency authors. Workshop is not affiliated with or endorsed by them. See [the agreement](USAGE_TERMS.md), [credits](CREDITS.md), [third-party notices](THIRD_PARTY_NOTICES.md) and [licensing review](LICENSING_REVIEW.md). The technical review identified no bundled Sony SDK, firmware or console keys; this is a limited review, not certification. Redistribution permission for the referenced catalog tables remains unverified. Attribution alone is not permission.
 
-Workshop edits weapons inside a **decrypted PS4 Dead Island 2 save**, including compressed GarlicSaves results, the newer observed post-game save revision, and uncompressed Save Wizard exports. Version 0.24.1 is a preview. Structural checks have passed; PS4 in-game testing remains necessary.
+Workshop edits weapons inside a **decrypted PS4 Dead Island 2 save**, including compressed GarlicSaves results, the newer observed post-game save revision, and uncompressed Save Wizard exports. Version 0.25.0 is a preview. Structural checks have passed; PS4 in-game testing remains necessary.
 
 ## Install or update
 

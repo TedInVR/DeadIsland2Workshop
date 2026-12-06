@@ -1,4 +1,4 @@
-DEAD ISLAND 2 WORKSHOP FOR MAC 0.24.1
+DEAD ISLAND 2 WORKSHOP FOR MAC 0.25.0
 
 Quit Workshop, extract this package, and double-click Install.command.
 It updates /Applications/Dead Island 2 Workshop.app and opens the same app.
@@ -48,3 +48,5 @@ Save as Preset stores the current mod/perk set locally between launches. Choose 
 0.24.0: Create or duplicate directly into Shared Unclaimed Property — Regular or New Game Plus. Capacity remains unverified; existing backpack and locker limits remain in force.
 
 The project is now at https://github.com/TedInVR/DeadIsland2Workshop for both Mac and Windows. GitHub redirects the previous repository address.
+
+0.25.0: After first-use agreement, Guide Me offers GarlicSaves account creation, worker-key setup and USB guidance, or the Save Wizard workflow. Reopen through Help > GarlicSaves Account & Key Setup. New keys may require general save-job API access enabled by GarlicSaves administrators. Connection testing does not establish job access.

@@ -25,3 +25,7 @@ The supplied Regular and NG+ dumpster checkpoints have mission one complete, mis
 ## Unclaimed Property creation
 
 Creation and duplication may target the existing Account LostAndFound and LostAndFoundNewGamePlus arrays, including empty arrays. Keep their capacity unknown (null); do not impose the 64-slot locker limit or advertise an unlimited in-game capacity. Retain the 256-new-weapons-per-export guard and normal backpack/locker limits. Preserve mode and all existing records. Synthetic serializer/UI tests are separate from a live-console test.
+
+## First-use setup
+
+Offer Guide Me after initial agreement acceptance; do not interrupt returning users on startup. GarlicSaves setup explains account creation, Contribute worker-key generation, secure local saving, connection testing and USB selection. Never call a connection test proof of job-creation permission: GarlicSaves may require administrators to enable general save-job API access. Setup must never upload a save. Browser shortcuts accept only named, allowlisted public setup pages.

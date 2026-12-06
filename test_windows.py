@@ -28,5 +28,14 @@ class DesktopTests(unittest.TestCase):
     def test_invalid_save_does_not_replace_current_save(self):
         p=self.root/'bad.sav';p.write_bytes(b'not a save');self.api._bind(FakeWindow(p));old=w.server.app.save
         self.assertIn('error',self.api.open_save());self.assertIs(w.server.app.save,old)
+    def test_setup_links_use_the_default_browser_and_reject_arbitrary_urls(self):
+        with patch.object(w.webbrowser,'open',return_value=True) as browser:
+            for page,url in [('home','https://garlicsaves.com/'),('contribute','https://garlicsaves.com/contribute')]:
+                self.assertIn('message',self.api.open_setup_site(page));browser.assert_called_with(url)
+            before=browser.call_count
+            self.assertIn('error',self.api.open_setup_site('https://example.com'))
+            self.assertEqual(browser.call_count,before)
+        with patch.object(w.webbrowser,'open',return_value=False):
+            self.assertIn('Could not open',self.api.open_setup_site('home')['error'])
     def test_package_resources(self):w.self_test()
 if __name__=='__main__':unittest.main()

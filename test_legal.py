@@ -37,6 +37,7 @@ class AgreementTests(unittest.TestCase):
         api=windows_app.DesktopAPI(None)
         self.assertIn('first-use',api.open_save()['error'])
         self.assertIn('first-use',api.export_save('edited.sav')['error'])
+        self.assertIn('first-use',api.open_setup_site('home')['error'])
     def test_http_blocks_edits_and_processing_until_acknowledged(self):
         http=server.HTTPServer(('127.0.0.1',0),server.Handler)
         thread=threading.Thread(target=http.serve_forever,daemon=True);thread.start()

@@ -51,3 +51,5 @@ Mac update CI runs `test_update_install_macos.py`, which uses temporary app/supp
 Character/resource tests: `DI2_TEST_SAVE=/private/path/to/export.sav python -m unittest test_character_editor -v`. General PS4 unit tests: `python -m unittest test_ps4_backups test_ps4_service -v`. Network calls are mocked; no credentials or user save fixtures are included in GitHub. Level thresholds are a numerical table cross-checked against saved profile caches and XP; reference https://deadisland.fandom.com/wiki/Experience_Points#Dead_Island_2.
 
 The synthetic Unclaimed Property destination checks need no private save: `python -m unittest test_unclaimed_creation.py -v` and `node test_unclaimed_ui.cjs` (after `npm install`). Both are run in Mac and Windows CI.
+
+First-use onboarding checks: `node test_setup_ui.cjs` exercises agreement-to-guide startup, account/key pages, allowed browser links, secure-storage requests, key-test failure, returning users and the Save Wizard alternative without actual credentials or remote save jobs.

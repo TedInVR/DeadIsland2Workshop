@@ -7,6 +7,15 @@ from unittest.mock import patch
 import garlic_service as g
 
 KEY='test_worker_key_00000000000000000000'
+class AccessMessageTests(unittest.TestCase):
+    def test_authentication_and_job_permission_errors_are_distinct(self):
+        client=g.Client(KEY)
+        for code,expected in ((401,'rejected this worker key'),(403,'general save-job API access')):
+            failure=g.error.HTTPError('https://garlicsaves.com/api/v1/jobs',code,'denied',{},None)
+            with patch.object(client.opener,'open',side_effect=failure):
+                with self.assertRaises(g.ServiceError) as caught:client.call('/jobs')
+                self.assertIn(expected,str(caught.exception));self.assertNotIn(KEY,str(caught.exception))
+
 def sfo(account='0000000000000001',title='CUSA01014'):
     keys=b'TITLE_ID\0ACCOUNT_ID\0';data=title.encode()+b'\0'+int(account,16).to_bytes(8,'little')
     header=struct.pack('<4sIIII',b'\0PSF',0x101,52,52+len(keys),2)

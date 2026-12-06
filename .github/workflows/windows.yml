@@ -22,6 +22,7 @@ on:
       - 'test_weapon_paste.py'
       - 'test_unclaimed_creation.py'
       - 'test_unclaimed_ui.cjs'
+      - 'test_setup_ui.cjs'
       - 'package.json'
       - 'garlic_service.py'
       - 'credential_store.py'
@@ -65,10 +66,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Unclaimed Property destination interface checks
+      - name: Destination and first-use setup interface checks
         run: |
           npm install --ignore-scripts --no-package-lock
           node test_unclaimed_ui.cjs
+          node test_setup_ui.cjs
       - name: Build Windows executable
         run: python build_windows.py
       - name: Smoke-test the bundled executable

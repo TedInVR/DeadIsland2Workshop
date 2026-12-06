@@ -16,7 +16,7 @@ def main():
             info.external_attr=((0o100755 if file.endswith('.command') else 0o100644)<<16)
             z.writestr(info,(ROOT/file).read_bytes())
     (output/'Dead-Island-2-Workshop-Mac-Latest.zip').write_bytes(path.read_bytes())
-    manifest=dict(version=version,path='downloads/'+name,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),notes='Repository renamed to TedInVR/DeadIsland2Workshop for Mac and Windows. Update download, release and guide links while preserving the app identity and all local user data.')
+    manifest=dict(version=version,path='downloads/'+name,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),notes='First-use guided setup for GarlicSaves accounts, worker keys and USB saves; secure key saving/testing and a Save Wizard alternative. Help can reopen setup. Explains that job access requires separate GarlicSaves permission.')
     (ROOT/'update.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print(json.dumps(dict(file=str(path),size=path.stat().st_size,**manifest)))
 if __name__=='__main__':main()

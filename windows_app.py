@@ -55,6 +55,14 @@ class DesktopAPI:
         except (OSError,save_browser.BrowserError) as e:return {'error':str(e)}
     def quit_without_agreement(self):
         self._window.destroy()
+    def open_setup_site(self,page):
+        try:
+            legal_state.require()
+            urls={'home':'https://garlicsaves.com/','contribute':'https://garlicsaves.com/contribute'}
+            if page not in urls:raise ValueError('Choose a GarlicSaves setup page.')
+            if not webbrowser.open(urls[page]):raise ValueError('Could not open your browser. Visit garlicsaves.com and open Contribute.')
+            return {'message':'GarlicSaves opened in your browser. Return to Workshop when finished.'}
+        except (ValueError,OSError) as e:return {'error':str(e)}
     def open_credits(self):
         webbrowser.open((ROOT/'Credits.html').as_uri())
         return {'message':'Credits and licenses opened.'}
@@ -114,7 +122,7 @@ def main():
     def guide():webbrowser.open((ROOT/'User-Guide.html').as_uri())
     def updates():webbrowser.open(RELEASES)
     def about():api._window.create_confirmation_dialog('Dead Island 2 Workshop '+version(),'Free experimental hobby project, maintained by TedInVR. No purchase or subscription. Independent and unaffiliated with Sony/PlayStation or PLAION/Deep Silver/Dambuster. With appreciation to the creators and community. See Help > Credits & Licenses and Usage Agreement & Risks. Third-party licenses and permissions remain separate.')
-    menus=[Menu('File',[MenuAction('Browse USB Saves…',lambda:js('openUSB()')),MenuAction('Open Decrypted Save…',lambda:js('openSave()')),MenuAction('Create Weapon…',lambda:js('openCreate()')),MenuAction('Duplicate Selected Weapon…',lambda:js('openDuplicate()')),MenuAction('Reserve Ammo…',lambda:js('openAmmo()')),MenuAction('Review & Export Copy…',lambda:js('review()')),MenuSeparator(),MenuAction('Quit',lambda:api._window.destroy())]),Menu('Help',[MenuAction('Usage Agreement & Risks',lambda:js('showUsageTerms()')),MenuAction('Credits & Licenses',api.open_credits),MenuAction('PS4 Decrypt / Encrypt…',lambda:js('openService()')),MenuAction('Open Backup Folder',api.open_backups),MenuAction('User Guide',guide),MenuAction('Check for Updates…',updates),MenuAction('About Workshop',about)])]
+    menus=[Menu('File',[MenuAction('Browse USB Saves…',lambda:js('openUSB()')),MenuAction('Open Decrypted Save…',lambda:js('openSave()')),MenuAction('Create Weapon…',lambda:js('openCreate()')),MenuAction('Duplicate Selected Weapon…',lambda:js('openDuplicate()')),MenuAction('Reserve Ammo…',lambda:js('openAmmo()')),MenuAction('Review & Export Copy…',lambda:js('review()')),MenuSeparator(),MenuAction('Quit',lambda:api._window.destroy())]),Menu('Help',[MenuAction('Getting Started / Guide Me',lambda:js('openGuide()')),MenuAction('GarlicSaves Account & Key Setup',lambda:js('openSetup()')),MenuAction('Usage Agreement & Risks',lambda:js('showUsageTerms()')),MenuAction('Credits & Licenses',api.open_credits),MenuAction('PS4 Decrypt / Encrypt…',lambda:js('openService()')),MenuAction('Open Backup Folder',api.open_backups),MenuAction('User Guide',guide),MenuAction('Check for Updates…',updates),MenuAction('About Workshop',about)])]
     window=webview.create_window('Dead Island 2 Workshop',url='http://127.0.0.1:'+str(http.server_port)+'/'+server.token+'/',js_api=api,width=1220,height=850,min_size=(900,650),background_color='#101618',menu=menus)
     api._bind(window);window.events.closing+=api._closing
     profile=Path(os.environ.get('LOCALAPPDATA',str(Path.home())))/'Dead Island 2 Workshop'/'WebView2'

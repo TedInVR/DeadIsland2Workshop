@@ -70,7 +70,7 @@ The public repository supports direct downloads without authentication. If you m
 
 ## Preview status
 
-Version **0.24.1**. Save serialization and interface regression tests passed; the native 0.1.0 installer/window was tested by the user. The user has reported opening/exporting from the Mac app and completing a Save Wizard import. New controls and their in-game effects still need testing on the Mac/PS4.
+Version **0.25.0**. Save serialization and interface regression tests passed; the native 0.1.0 installer/window was tested by the user. The user has reported opening/exporting from the Mac app and completing a Save Wizard import. New controls and their in-game effects still need testing on the Mac/PS4.
 
 Workshop offers an opt-in **GarlicSaves connection preview** for online PS4 decryption/re-encryption, alongside the existing Save Wizard workflow. Enter a worker key locally; selected saves are sent only after confirmation. Actual GarlicSaves output compatibility and a PS4 console round trip still need live testing. See [PS4 encryption](USER_GUIDE.md#ps4-encryption-and-save-wizard).
 
@@ -101,3 +101,5 @@ Version 0.16.0 adds the final highlighted **Finalize and Re-encrypt** action, ba
 0.24.0: Create or duplicate directly into Shared Unclaimed Property — Regular or New Game Plus. Capacity remains unverified; existing backpack and locker limits remain in force.
 
 The project is now at https://github.com/TedInVR/DeadIsland2Workshop for both Mac and Windows. GitHub redirects the previous repository address.
+
+0.25.0 adds first-use guided setup with browser links for a GarlicSaves account and worker key, secure local key saving, a connection test and USB guidance. Guide Me and Help can reopen it. Existing users are not interrupted on launch. Key acceptance is distinguished from permission to submit jobs.

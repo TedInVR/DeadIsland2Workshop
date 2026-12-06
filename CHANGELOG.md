@@ -1,3 +1,10 @@
+# Version 0.25.0 — 6 December 2026
+
+- Offer Guide Me automatically after first-use agreement acceptance. Add a three-page GarlicSaves account, worker-key and USB setup with website links, secure key saving/testing, saved-key recognition and an optional Save Wizard route. Existing users retain their normal startup.
+- Add Getting Started and GarlicSaves Account & Key Setup to both Help menus and a setup shortcut in PS4 Decrypt / Encrypt. Open the two allowlisted website pages in the default browser.
+- Explain that connection/key acceptance does not establish job-creation permission; new keys may need general save-job API access enabled by GarlicSaves administrators. Setup never uploads a save or submits encryption/decryption jobs.
+- Update the installer guidance and both user guides. Keep credentials, presets, backups and app identity unchanged.
+
 # Version 0.24.1 — 3 December 2026
 
 - Rename the GitHub repository to TedInVR/DeadIsland2Workshop to reflect both Mac and Windows support. Update updater, download, release and guide links to the new address.

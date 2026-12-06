@@ -8,6 +8,7 @@ on:
       - '*.command'
       - '*.html'
       - 'test_unclaimed_ui.cjs'
+      - 'test_setup_ui.cjs'
       - 'package.json'
       - 'Info.plist'
       - 'catalog.json'
@@ -33,9 +34,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Unclaimed Property destination interface checks
+      - name: Destination and first-use setup interface checks
         run: |
           npm install --ignore-scripts --no-package-lock
           node test_unclaimed_ui.cjs
+          node test_setup_ui.cjs
       - name: Real Swift build and isolated updater installation
         run: python3 test_update_install_macos.py
