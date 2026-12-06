@@ -10,6 +10,8 @@ if (Test-Path $backup) { Remove-Item -Recurse -Force $backup }
 if (Test-Path $target) { Move-Item $target $backup }
 try {
     Copy-Item -Recurse $source $target
+    # Only this app's copied files: no global security or execution-policy change.
+    Get-ChildItem -LiteralPath $target -Recurse -File | Unblock-File
 } catch {
     if (Test-Path $target) { Remove-Item -Recurse -Force $target }
     if (Test-Path $backup) { Move-Item $backup $target }

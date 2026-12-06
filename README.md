@@ -1,5 +1,14 @@
 # Dead Island 2 Workshop — Mac and Windows
 
+## English / Français
+
+Use **Language / Langue** at the top of Workshop or on the first-use agreement. The interface changes immediately and remembers your choice without changing saves, staged edits, credentials or presets. Windows native menus change after restarting Workshop. The French guide opens from Help when French is selected.
+
+Weapon, mod and perk names also have French display labels. Search accepts the original English name or the French display name; hovering a catalog name shows the original English reference. These are Workshop translations, with some publisher-confirmed names, not a complete verified copy of the game’s French localization. Custom profile/preset names, asset paths and IDs remain unchanged. External websites, detailed third-party errors and original license texts may remain in their original language.
+
+Windows startup now prepares bundled DLLs and records the actual exception in **windows-startup.log** beside the app’s settings. A component-loading error does not by itself prove WebView2 is missing. This update still needs testing on the affected user’s PC.
+
+
 ## Resource, weapon and preset shortcuts
 
 - **Fill to 50%** in Character & Resources sets crafting materials and zombie parts to **50 each** for the selected character. Med-kits and fuses use their normal maxima (5 and 3); cash and character levels stay unchanged. Export or encrypt the edited copy to save these changes.
@@ -70,7 +79,7 @@ The public repository supports direct downloads without authentication. If you m
 
 ## Preview status
 
-Version **0.25.0**. Save serialization and interface regression tests passed; the native 0.1.0 installer/window was tested by the user. The user has reported opening/exporting from the Mac app and completing a Save Wizard import. New controls and their in-game effects still need testing on the Mac/PS4.
+Version **0.26.0**. Save serialization and interface regression tests passed; the native 0.1.0 installer/window was tested by the user. The user has reported opening/exporting from the Mac app and completing a Save Wizard import. New controls and their in-game effects still need testing on the Mac/PS4.
 
 Workshop offers an opt-in **GarlicSaves connection preview** for online PS4 decryption/re-encryption, alongside the existing Save Wizard workflow. Enter a worker key locally; selected saves are sent only after confirmation. Actual GarlicSaves output compatibility and a PS4 console round trip still need live testing. See [PS4 encryption](USER_GUIDE.md#ps4-encryption-and-save-wizard).
 

@@ -10,6 +10,7 @@ import legal_state
 import preset_storage
 import garlic_service
 import ps4_backups
+import localization
 usb_busy=False
 service=garlic_service.Manager()
 ROOT=Path(__file__).resolve().parent
@@ -37,7 +38,8 @@ class Handler(BaseHTTPRequestHandler):
         return self.path[len(token)+2:].split('?',1)[0]
     def do_GET(self):
         p=self.endpoint()
-        if p=='':self.reply(200,(ROOT/'index.html').read_bytes(),'text/html; charset=utf-8')
+        if p=='':self.reply(200,(ROOT/'index.html').read_text(encoding='utf-8').replace('/*WORKSHOP_LANGUAGE*/null',json.dumps(localization.language())),'text/html; charset=utf-8')
+        elif p=='fr.json':self.reply(200,(ROOT/'fr.json').read_bytes())
         elif p=='legal-status':self.reply(200,legal_state.status())
         elif p=='credits':self.reply(200,{'text':(ROOT/'CREDITS.md').read_text(encoding='utf-8')+'\n\n'+(ROOT/'THIRD_PARTY_NOTICES.md').read_text(encoding='utf-8')})
         elif not legal_state.is_accepted():self.reply(403,{'error':'Read and acknowledge the first-use agreement first.'})
@@ -68,14 +70,15 @@ class Handler(BaseHTTPRequestHandler):
         origin=self.headers.get('Origin')
         if origin and origin!='http://127.0.0.1:'+str(self.server.server_port):return self.reply(403,{'error':'Invalid origin'})
         p=self.endpoint()
-        if p!='legal-accept' and not legal_state.is_accepted():return self.reply(403,{'error':'Read and acknowledge the first-use agreement first.'})
-        if p not in ('legal-accept','durability-record','presets-save','presets-delete','presets-bind','open','prepare','profile-name','import-profiles','open-found','select-found','service-resume','service-key','service-test','service-decrypt','service-open','service-encrypt','service-finalize','service-encrypt-original','service-import-zip','service-resign','service-install','named-backup','restore-backup','open-backup'):return self.reply(404,{'error':'Not found'})
+        if p not in ('legal-accept','language') and not legal_state.is_accepted():return self.reply(403,{'error':'Read and acknowledge the first-use agreement first.'})
+        if p not in ('language','legal-accept','durability-record','presets-save','presets-delete','presets-bind','open','prepare','profile-name','import-profiles','open-found','select-found','service-resume','service-key','service-test','service-decrypt','service-open','service-encrypt','service-finalize','service-encrypt-original','service-import-zip','service-resign','service-install','named-backup','restore-backup','open-backup'):return self.reply(404,{'error':'Not found'})
         try:
             n=int(self.headers.get('Content-Length',0))
             if not 0<n<=MAX:raise ValueError('File is empty or larger than 128 MB')
             raw=self.rfile.read(n)
             if len(raw)!=n:raise ValueError('Upload was interrupted')
-            if p=='legal-accept':self.reply(200,legal_state.accept(json.loads(raw)))
+            if p=='language':self.reply(200,localization.save_language(json.loads(raw).get('language')))
+            elif p=='legal-accept':self.reply(200,legal_state.accept(json.loads(raw)))
             elif p=='durability-record':
                 value=json.loads(raw);keys=value.get('keys')
                 if app.save is None or value.get('confirm') is not True or not isinstance(keys,list) or not keys or len(keys)>10000 or any(type(k)!=int or not 0<=k<len(app.save.weapons) for k in keys):raise ValueError('Confirm that the selected weapons were fully repaired in-game before recording their current saved values.')

@@ -53,3 +53,7 @@ Character/resource tests: `DI2_TEST_SAVE=/private/path/to/export.sav python -m u
 The synthetic Unclaimed Property destination checks need no private save: `python -m unittest test_unclaimed_creation.py -v` and `node test_unclaimed_ui.cjs` (after `npm install`). Both are run in Mac and Windows CI.
 
 First-use onboarding checks: `node test_setup_ui.cjs` exercises agreement-to-guide startup, account/key pages, allowed browser links, secure-storage requests, key-test failure, returning users and the Save Wizard alternative without actual credentials or remote save jobs.
+
+## Display language
+
+fr.json and the identical embedded fr-catalog in index.html contain display-only translations. Keep them synchronized. Never translate asset paths, serialized rarity values, credentials, custom preset/profile names or save bytes. Test language switching, French/English catalog search and payload equality. Native Windows menus refresh on restart. French catalog labels are Workshop translations, not a certified official game localization.

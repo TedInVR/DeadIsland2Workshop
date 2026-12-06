@@ -1,5 +1,14 @@
 # Dead Island 2 Workshop for Mac — User Guide
 
+## English / Français
+
+Use **Language / Langue** at the top of Workshop or on the first-use agreement. The interface changes immediately and remembers your choice without changing saves, staged edits, credentials or presets. Windows native menus change after restarting Workshop. The French guide opens from Help when French is selected.
+
+Weapon, mod and perk names also have French display labels. Search accepts the original English name or the French display name; hovering a catalog name shows the original English reference. These are Workshop translations, with some publisher-confirmed names, not a complete verified copy of the game’s French localization. Custom profile/preset names, asset paths and IDs remain unchanged. External websites, detailed third-party errors and original license texts may remain in their original language.
+
+Windows startup now prepares bundled DLLs and records the actual exception in **windows-startup.log** beside the app’s settings. A component-loading error does not by itself prove WebView2 is missing. This update still needs testing on the affected user’s PC.
+
+
 ## First-time setup on Windows or Mac
 
 The Windows installer installs Workshop, creates shortcuts, and opens the app. After the first-use agreement, **Guide Me** automatically offers two paths: GarlicSaves or an already-decrypted Save Wizard export. Returning users are not interrupted on startup. Reopen **Guide Me**, **Help → Getting Started / Guide Me**, or **Help → GarlicSaves Account & Key Setup** at any time.
@@ -47,7 +56,7 @@ Workshop is a free, independent experimental hobby project maintained by TedInVR
 
 With appreciation to Sony/PlayStation, PLAION/Deep Silver/Dambuster/Fishlabs, the community and dependency authors. Workshop is not affiliated with or endorsed by them. See [the agreement](USAGE_TERMS.md), [credits](CREDITS.md), [third-party notices](THIRD_PARTY_NOTICES.md) and [licensing review](LICENSING_REVIEW.md). The technical review identified no bundled Sony SDK, firmware or console keys; this is a limited review, not certification. Redistribution permission for the referenced catalog tables remains unverified. Attribution alone is not permission.
 
-Workshop edits weapons inside a **decrypted PS4 Dead Island 2 save**, including compressed GarlicSaves results, the newer observed post-game save revision, and uncompressed Save Wizard exports. Version 0.25.0 is a preview. Structural checks have passed; PS4 in-game testing remains necessary.
+Workshop edits weapons inside a **decrypted PS4 Dead Island 2 save**, including compressed GarlicSaves results, the newer observed post-game save revision, and uncompressed Save Wizard exports. Version 0.26.0 is a preview. Structural checks have passed; PS4 in-game testing remains necessary.
 
 ## Install or update
 

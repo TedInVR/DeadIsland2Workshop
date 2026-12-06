@@ -7,6 +7,9 @@ import backup_storage
 import save_browser
 import legal_state
 import subprocess
+import localization
+import windows_runtime
+L=localization.text
 
 ROOT=Path(__file__).resolve().parent
 RELEASES='https://github.com/TedInVR/DeadIsland2Workshop/releases/latest'
@@ -22,7 +25,7 @@ class DesktopAPI:
     def open_save(self):
         try:
             legal_state.require()
-            paths=self._window.create_file_dialog(self._webview.FileDialog.OPEN,allow_multiple=False,file_types=('Save files (*.sav;*.dat)','All files (*.*)'))
+            paths=self._window.create_file_dialog(self._webview.FileDialog.OPEN,allow_multiple=False,file_types=(L('Save files')+' (*.sav;*.dat)',L('All files')+' (*.*)'))
             if not paths:return None
             path=Path(paths[0] if isinstance(paths,(list,tuple)) else paths)
             if path.stat().st_size>server.MAX:raise ValueError('Save exceeds 128 MB')
@@ -38,7 +41,7 @@ class DesktopAPI:
             if server.app.output is None:raise ValueError('Validate the edited save before exporting.')
             # The page supplies a suggested basename only; all paths come from the native dialog.
             name=Path(str(name).replace('\\','/')).name
-            chosen=self._window.create_file_dialog(self._webview.FileDialog.SAVE,save_filename=name,file_types=('Save files (*.sav)','All files (*.*)'))
+            chosen=self._window.create_file_dialog(self._webview.FileDialog.SAVE,save_filename=name,file_types=(L('Save files')+' (*.sav)',L('All files')+' (*.*)'))
             if not chosen:return {'message':'Export canceled. Edits are still staged.'}
             path=Path(chosen[0] if isinstance(chosen,(tuple,list)) else chosen)
             if backup_storage.protects(path):raise ValueError('Choose another folder. Automatic backups cannot be overwritten.')
@@ -87,7 +90,7 @@ class DesktopAPI:
         if self._exporting or server.service.running or server.usb_busy:return False
         try:
             dirty=self._window.evaluate_js('typeof ammoDirty==="function" && (Object.keys(changes).length+additions.length+deletions.length+ammoDirty()+extraDirty())')
-            if dirty:return self._window.create_confirmation_dialog('Quit Workshop?','Unexported edits are kept only in memory. Quit and discard them?')
+            if dirty:return self._window.create_confirmation_dialog(L('Quit Workshop?'),L('Unexported edits are kept only in memory. Quit and discard them?'))
         except Exception:
             pass # Permit closing if the local page never finished starting.
         return True
@@ -99,6 +102,9 @@ def self_test():
     for name in ("USAGE_TERMS.md","CREDITS.md","Credits.html","THIRD_PARTY_NOTICES.md","LICENSING_REVIEW.md"):
         assert ROOT.joinpath(name).is_file(),name
     assert legal_state.digest()
+    windows_runtime.unblock_bundled_assemblies()
+    windows_runtime.runtime_probe()
+    assert ROOT.joinpath('fr.json').is_file()
     import save_codec
     zstd,city=save_codec.libraries()
     sample=b"Workshop compression smoke test"
@@ -112,6 +118,8 @@ def self_test():
 def main():
     if '--self-test' in sys.argv:self_test();return
     if sys.platform!='win32':raise SystemExit('This launcher is for Windows. Use Install.command on macOS.')
+    windows_runtime.unblock_bundled_assemblies()
+    windows_runtime.runtime_probe()
     import webview
     from webview.menu import Menu,MenuAction,MenuSeparator
     server.DESKTOP_EVAL=True
@@ -119,10 +127,10 @@ def main():
     threading.Thread(target=http.serve_forever,daemon=True).start()
     api=DesktopAPI(webview)
     def js(code):api._window.evaluate_js(code)
-    def guide():webbrowser.open((ROOT/'User-Guide.html').as_uri())
+    def guide():webbrowser.open((ROOT/('User-Guide-fr.html' if localization.language()=='fr' else 'User-Guide.html')).as_uri())
     def updates():webbrowser.open(RELEASES)
-    def about():api._window.create_confirmation_dialog('Dead Island 2 Workshop '+version(),'Free experimental hobby project, maintained by TedInVR. No purchase or subscription. Independent and unaffiliated with Sony/PlayStation or PLAION/Deep Silver/Dambuster. With appreciation to the creators and community. See Help > Credits & Licenses and Usage Agreement & Risks. Third-party licenses and permissions remain separate.')
-    menus=[Menu('File',[MenuAction('Browse USB Saves…',lambda:js('openUSB()')),MenuAction('Open Decrypted Save…',lambda:js('openSave()')),MenuAction('Create Weapon…',lambda:js('openCreate()')),MenuAction('Duplicate Selected Weapon…',lambda:js('openDuplicate()')),MenuAction('Reserve Ammo…',lambda:js('openAmmo()')),MenuAction('Review & Export Copy…',lambda:js('review()')),MenuSeparator(),MenuAction('Quit',lambda:api._window.destroy())]),Menu('Help',[MenuAction('Getting Started / Guide Me',lambda:js('openGuide()')),MenuAction('GarlicSaves Account & Key Setup',lambda:js('openSetup()')),MenuAction('Usage Agreement & Risks',lambda:js('showUsageTerms()')),MenuAction('Credits & Licenses',api.open_credits),MenuAction('PS4 Decrypt / Encrypt…',lambda:js('openService()')),MenuAction('Open Backup Folder',api.open_backups),MenuAction('User Guide',guide),MenuAction('Check for Updates…',updates),MenuAction('About Workshop',about)])]
+    def about():api._window.create_confirmation_dialog('Dead Island 2 Workshop '+version(),L('Free experimental hobby project, maintained by TedInVR. No purchase or subscription. Independent and unaffiliated with Sony/PlayStation or PLAION/Deep Silver/Dambuster. With appreciation to the creators and community. See Help > Credits & Licenses and Usage Agreement & Risks. Third-party licenses and permissions remain separate.'))
+    menus=[Menu(L('File'),[MenuAction(L('Browse USB Saves…'),lambda:js('openUSB()')),MenuAction(L('Open Decrypted Save…'),lambda:js('openSave()')),MenuAction(L('Create Weapon…'),lambda:js('openCreate()')),MenuAction(L('Duplicate Selected Weapon…'),lambda:js('openDuplicate()')),MenuAction(L('Reserve Ammo…'),lambda:js('openAmmo()')),MenuAction(L('Review & Export Copy…'),lambda:js('review()')),MenuSeparator(),MenuAction(L('Quit'),lambda:api._window.destroy())]),Menu(L('Help'),[MenuAction(L('Getting Started / Guide Me'),lambda:js('openGuide()')),MenuAction(L('GarlicSaves Account & Key Setup'),lambda:js('openSetup()')),MenuAction(L('Usage Agreement & Risks'),lambda:js('showUsageTerms()')),MenuAction(L('Credits & Licenses'),api.open_credits),MenuAction(L('PS4 Decrypt / Encrypt…'),lambda:js('openService()')),MenuAction(L('Open Backup Folder'),api.open_backups),MenuAction(L('User Guide'),guide),MenuAction(L('Check for Updates…'),updates),MenuAction(L('About Workshop'),about)])]
     window=webview.create_window('Dead Island 2 Workshop',url='http://127.0.0.1:'+str(http.server_port)+'/'+server.token+'/',js_api=api,width=1220,height=850,min_size=(900,650),background_color='#101618',menu=menus)
     api._bind(window);window.events.closing+=api._closing
     profile=Path(os.environ.get('LOCALAPPDATA',str(Path.home())))/'Dead Island 2 Workshop'/'WebView2'
@@ -134,5 +142,8 @@ if __name__=='__main__':
     except Exception as e:
         if sys.platform=='win32' and '--self-test' not in sys.argv:
             import ctypes
-            ctypes.windll.user32.MessageBoxW(None,str(e)+'\n\nWindows requires Microsoft Edge WebView2 Runtime.','Workshop could not start',0x10)
+            try:log=windows_runtime.startup_report(e)
+            except OSError:log='windows-startup.log (unavailable)'
+            message=L('Workshop could not load a Windows component. Please send the startup log shown below for diagnosis. This error alone does not establish that WebView2 is missing.')+'\n\n'+str(log)+'\n\n'+str(e)
+            ctypes.windll.user32.MessageBoxW(None,message,L('Workshop could not start'),0x10)
         raise

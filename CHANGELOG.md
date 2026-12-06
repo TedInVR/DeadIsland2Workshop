@@ -1,3 +1,9 @@
+# Version 0.26.0 — 6 December 2026
+
+- Add a remembered English/French language selector, including first-use setup, editor controls, confirmations, dynamic status messages, native menus and French help/agreement translations. Windows native menus refresh on restart.
+- Add French display names for every catalog weapon, mod and perk. Search supports English and French names; hover retains the English reference. Workshop translations are not a fully verified official French game catalog. Preserve asset IDs, serialized values, custom names and staged edits.
+- Prepare only Workshop’s bundled DLLs for Windows loading, disable UPX packing and test the actual pythonnet CLR loader. Report the real startup exception with a diagnostic log rather than claiming every failure means WebView2 is missing. Affected-PC confirmation remains necessary.
+
 # Version 0.25.0 — 6 December 2026
 
 - Offer Guide Me automatically after first-use agreement acceptance. Add a three-page GarlicSaves account, worker-key and USB setup with website links, secure key saving/testing, saved-key recognition and an optional Save Wizard route. Existing users retain their normal startup.

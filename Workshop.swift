@@ -21,7 +21,21 @@ final class Workshop: NSObject, NSApplicationDelegate, WKScriptMessageHandler, W
     var queuedVersion = ""
     var updateHandoffStarted = false
     var reopenAfterUpdate = false
-    let version = Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "0.25.0"
+    let version = Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "0.26.0"
+    func displayLanguage() -> String {
+        let path=FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/Dead Island 2 Workshop/language.json")
+        if let bytes=try? Data(contentsOf:path),let obj=(try? JSONSerialization.jsonObject(with:bytes)) as? [String:Any],let lang=obj["language"] as? String,["en","fr"].contains(lang){return lang}
+        return (Locale.preferredLanguages.first ?? "en").hasPrefix("fr") ? "fr":"en"
+    }
+    lazy var frenchText: [String:String] = {
+        guard let file=Bundle.main.url(forResource:"fr",withExtension:"json"),let bytes=try? Data(contentsOf:file),let values=(try? JSONSerialization.jsonObject(with:bytes)) as? [String:String] else{return [:]}
+        return values
+    }()
+    func L(_ value:String)->String {return displayLanguage()=="fr" ? (frenchText[value] ?? value):value}
+    func localizeMenus(){
+        func visit(_ menu:NSMenu){menu.title=L(menu.title);for item in menu.items {item.title=L(item.title);if let sub=item.submenu{visit(sub)}}}
+        if let menu=NSApp.mainMenu{visit(menu)}
+    }
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.regular)
         let support = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/Dead Island 2 Workshop", isDirectory: true)
@@ -67,7 +81,7 @@ final class Workshop: NSObject, NSApplicationDelegate, WKScriptMessageHandler, W
             // A slow/offline check never blocks the editor or interrupts current work.
             guard self.automaticUpdatesEnabled(),obj["status"] as? String == "queued" else{return}
             self.queuedVersion=obj["version"] as? String ?? ""
-            self.updateButton.title="Version "+self.queuedVersion+" ready — Update…"
+            self.updateButton.title="Version "+self.queuedVersion+self.L(" ready — Update…")
             self.webTop.constant=48;self.updateBanner.isHidden=false
         }
     }
@@ -76,44 +90,45 @@ final class Workshop: NSObject, NSApplicationDelegate, WKScriptMessageHandler, W
     func makeMenus() {
         let bar = NSMenu(); NSApp.mainMenu = bar
         let appItem = NSMenuItem();bar.addItem(appItem);let app=NSMenu();appItem.submenu=app
-        app.addItem(withTitle:"About Dead Island 2 Workshop", action:#selector(about), keyEquivalent:"").target=self
+        app.addItem(withTitle:L("About Dead Island 2 Workshop"), action:#selector(about), keyEquivalent:"").target=self
         app.addItem(NSMenuItem.separator())
-        app.addItem(withTitle:"Quit Dead Island 2 Workshop", action:#selector(quitApp), keyEquivalent:"q").target=self
+        app.addItem(withTitle:L("Quit Dead Island 2 Workshop"), action:#selector(quitApp), keyEquivalent:"q").target=self
         let fileItem=NSMenuItem();bar.addItem(fileItem);let file=NSMenu(title:"File");fileItem.submenu=file
-        file.addItem(withTitle:"Browse USB Saves…", action:#selector(browseUSB), keyEquivalent:"").target=self
-        file.addItem(withTitle:"Open Decrypted Save…", action:#selector(openFile), keyEquivalent:"o").target=self
-        file.addItem(withTitle:"Review & Export Copy…", action:#selector(exportFile), keyEquivalent:"s").target=self
-        file.addItem(withTitle:"Create Weapon…", action:#selector(createWeapon), keyEquivalent:"n").target=self
+        file.addItem(withTitle:L("Browse USB Saves…"), action:#selector(browseUSB), keyEquivalent:"").target=self
+        file.addItem(withTitle:L("Open Decrypted Save…"), action:#selector(openFile), keyEquivalent:"o").target=self
+        file.addItem(withTitle:L("Review & Export Copy…"), action:#selector(exportFile), keyEquivalent:"s").target=self
+        file.addItem(withTitle:L("Create Weapon…"), action:#selector(createWeapon), keyEquivalent:"n").target=self
         file.addItem(NSMenuItem.separator())
-        file.addItem(withTitle:"Close", action:#selector(closeWindow), keyEquivalent:"w").target=self
+        file.addItem(withTitle:L("Close"), action:#selector(closeWindow), keyEquivalent:"w").target=self
         let editItem=NSMenuItem();bar.addItem(editItem);let edit=NSMenu(title:"Edit");editItem.submenu=edit
-        edit.addItem(withTitle:"Undo", action:Selector(("undo:")), keyEquivalent:"z")
-        edit.addItem(withTitle:"Cut", action:#selector(NSText.cut(_:)), keyEquivalent:"x")
-        edit.addItem(withTitle:"Copy", action:#selector(NSText.copy(_:)), keyEquivalent:"c")
-        edit.addItem(withTitle:"Paste", action:#selector(NSText.paste(_:)), keyEquivalent:"v")
-        edit.addItem(withTitle:"Select All", action:#selector(NSText.selectAll(_:)), keyEquivalent:"a")
+        edit.addItem(withTitle:L("Undo"), action:Selector(("undo:")), keyEquivalent:"z")
+        edit.addItem(withTitle:L("Cut"), action:#selector(NSText.cut(_:)), keyEquivalent:"x")
+        edit.addItem(withTitle:L("Copy"), action:#selector(NSText.copy(_:)), keyEquivalent:"c")
+        edit.addItem(withTitle:L("Paste"), action:#selector(NSText.paste(_:)), keyEquivalent:"v")
+        edit.addItem(withTitle:L("Select All"), action:#selector(NSText.selectAll(_:)), keyEquivalent:"a")
         let helpItem=NSMenuItem();bar.addItem(helpItem);let help=NSMenu(title:"Help");helpItem.submenu=help
-        help.addItem(withTitle:"Getting Started / Guide Me", action:#selector(guidedSetup), keyEquivalent:"").target=self
-        help.addItem(withTitle:"GarlicSaves Account & Key Setup", action:#selector(garlicSetup), keyEquivalent:"").target=self
-        help.addItem(withTitle:"Usage Agreement & Risks", action:#selector(usageTerms), keyEquivalent:"").target=self
-        help.addItem(withTitle:"Credits & Licenses", action:#selector(credits), keyEquivalent:"").target=self
-        help.addItem(withTitle:"Open Backup Folder", action:#selector(openBackups), keyEquivalent:"").target=self
-        help.addItem(withTitle:"User Guide", action:#selector(userGuide), keyEquivalent:"").target=self
-        help.addItem(withTitle:"Using Workshop", action:#selector(helpText), keyEquivalent:"").target=self
-        help.addItem(withTitle:"Keyboard Shortcuts", action:#selector(shortcuts), keyEquivalent:"").target=self
-        help.addItem(withTitle:"Check for Updates…", action:#selector(updates), keyEquivalent:"").target=self
-        help.addItem(withTitle:"Update Status…", action:#selector(updateStatus), keyEquivalent:"").target=self
-        help.addItem(withTitle:"Download Updates…", action:#selector(downloadUpdates), keyEquivalent:"").target=self
-        let auto=help.addItem(withTitle:"Automatic Updates", action:#selector(toggleAutomaticUpdates), keyEquivalent:"");auto.target=self;auto.state=automaticUpdatesEnabled() ? .on : .off;autoUpdateItem=auto
-        help.addItem(withTitle:"PS4 Decrypt / Encrypt…", action:#selector(encryptionInfo), keyEquivalent:"").target=self
+        help.addItem(withTitle:L("Getting Started / Guide Me"), action:#selector(guidedSetup), keyEquivalent:"").target=self
+        help.addItem(withTitle:L("GarlicSaves Account & Key Setup"), action:#selector(garlicSetup), keyEquivalent:"").target=self
+        help.addItem(withTitle:L("Usage Agreement & Risks"), action:#selector(usageTerms), keyEquivalent:"").target=self
+        help.addItem(withTitle:L("Credits & Licenses"), action:#selector(credits), keyEquivalent:"").target=self
+        help.addItem(withTitle:L("Open Backup Folder"), action:#selector(openBackups), keyEquivalent:"").target=self
+        help.addItem(withTitle:L("User Guide"), action:#selector(userGuide), keyEquivalent:"").target=self
+        help.addItem(withTitle:L("Using Workshop"), action:#selector(helpText), keyEquivalent:"").target=self
+        help.addItem(withTitle:L("Keyboard Shortcuts"), action:#selector(shortcuts), keyEquivalent:"").target=self
+        help.addItem(withTitle:L("Check for Updates…"), action:#selector(updates), keyEquivalent:"").target=self
+        help.addItem(withTitle:L("Update Status…"), action:#selector(updateStatus), keyEquivalent:"").target=self
+        help.addItem(withTitle:L("Download Updates…"), action:#selector(downloadUpdates), keyEquivalent:"").target=self
+        let auto=help.addItem(withTitle:L("Automatic Updates"), action:#selector(toggleAutomaticUpdates), keyEquivalent:"");auto.target=self;auto.state=automaticUpdatesEnabled() ? .on : .off;autoUpdateItem=auto
+        help.addItem(withTitle:L("PS4 Decrypt / Encrypt…"), action:#selector(encryptionInfo), keyEquivalent:"").target=self
+        localizeMenus()
     }
     @objc func about(){
-        let a=NSAlert();a.messageText="Dead Island 2 Workshop \(version)";a.informativeText="Free experimental hobby project, maintained by TedInVR. No purchase or subscription.\n\nIndependent and unaffiliated with Sony/PlayStation or PLAION/Deep Silver/Dambuster. With appreciation to the platform, game creators and community contributors.\n\nSee Credits & Licenses for actual dependencies, reference projects and unresolved permission questions. The usage notice does not guarantee legal protection."
-        a.addButton(withTitle:"Close");a.addButton(withTitle:"Credits & Licenses");if a.runModal() == .alertSecondButtonReturn{credits()}
+        let a=NSAlert();a.messageText=self.L("Dead Island 2 Workshop \(version)");a.informativeText=self.L("Free experimental hobby project, maintained by TedInVR. No purchase or subscription.\n\nIndependent and unaffiliated with Sony/PlayStation or PLAION/Deep Silver/Dambuster. With appreciation to the platform, game creators and community contributors.\n\nSee Credits & Licenses for actual dependencies, reference projects and unresolved permission questions. The usage notice does not guarantee legal protection.")
+        a.addButton(withTitle:self.L("Close"));a.addButton(withTitle:self.L("Credits & Licenses"));if a.runModal() == .alertSecondButtonReturn{credits()}
     }
     @objc func credits(){if let url=Bundle.main.url(forResource:"Credits",withExtension:"html"){NSWorkspace.shared.open(url)}}
     @objc func usageTerms(){web.evaluateJavaScript("window.showUsageTerms()",completionHandler:nil)}
-    @objc func helpText(){alert("Using Workshop", "1. Open a copy of your decrypted PS4 export.\n2. Select a locker or carried inventory and a weapon.\n3. Adjust level, rarity, or perks. Copy/Paste Perk Set transfers upgrades between weapons.\n4. Review & Export creates a separate edited file.\n5. Import that file in Save Wizard on your PC, apply it, then test on PS4.\n\nKeep your original backup. Create Weapon adds a new catalog weapon to the selected character or shared locker. Replace Weapon switches an existing weapon to a catalog model in the same slot. Delete Weapon marks it for removal; Undo Delete restores it before export. Duplicate Weapon copies complete saved weapon state with fresh IDs. Slots after export shows capacity by location. Apply / Remove beside a perk opens scoped batch editing. Reserve Ammo edits existing reserve stacks, not loaded magazines. Melee durability is experimental. Separate combat-class overrides are not included. Profiles show actual slayer names and Regular/New Game Plus. The weapon and perk catalog combines published game identifiers with your opened save.")}
+    @objc func helpText(){guidedSetup()}
     @objc func shortcuts(){alert("Keyboard Shortcuts", "Command–O: Open save\nCommand–N: Create weapon\nCommand–S: Review and export\nCommand–W: Close window and quit\nCommand–Q: Quit\nCommand–C / V / X / A: Text editing\n\nKeyboard shortcuts are fixed in this preview.")}
     func automaticUpdatesEnabled() -> Bool {
         let path=FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/Dead Island 2 Workshop/settings.json")
@@ -130,7 +145,7 @@ final class Workshop: NSObject, NSApplicationDelegate, WKScriptMessageHandler, W
         catch{alert("Backup folder",error.localizedDescription)}
     }
     @objc func userGuide(){
-        if let path=Bundle.main.url(forResource:"User-Guide",withExtension:"html"){NSWorkspace.shared.open(path)}
+        if let path=Bundle.main.url(forResource:displayLanguage()=="fr" ? "User-Guide-fr":"User-Guide",withExtension:"html"){NSWorkspace.shared.open(path)}
         else{NSWorkspace.shared.open(URL(string:"https://github.com/TedInVR/DeadIsland2Workshop/blob/main/USER_GUIDE.md")!)}
     }
     @objc func guidedSetup(){web.evaluateJavaScript("window.openGuide()",completionHandler:nil)}
@@ -156,9 +171,9 @@ final class Workshop: NSObject, NSApplicationDelegate, WKScriptMessageHandler, W
     }
     func offerQueuedInstall(_ obj:[String:Any]){
         guard obj["status"] as? String == "queued" else{alert("Workshop Update",obj["message"] as? String ?? "The update could not be queued. See Help → Update Status.");return}
-        let a=NSAlert();a.messageText="Ready to install version "+(obj["version"] as? String ?? "")
-        a.informativeText="The download is verified. Quit Workshop to start installation immediately. Export any edits you want to keep first. Workshop will reopen after installation."
-        a.addButton(withTitle:"Quit, Install & Reopen");a.addButton(withTitle:"Keep Editing")
+        let a=NSAlert();a.messageText=self.L("Ready to install version ")+(obj["version"] as? String ?? "")
+        a.informativeText=self.L("The download is verified. Quit Workshop to start installation immediately. Export any edits you want to keep first. Workshop will reopen after installation.")
+        a.addButton(withTitle:self.L("Quit, Install & Reopen"));a.addButton(withTitle:self.L("Keep Editing"))
         if a.runModal() == .alertFirstButtonReturn{requestQuit(reopen:true)}
     }
     @objc func updates(){
@@ -170,11 +185,11 @@ final class Workshop: NSObject, NSApplicationDelegate, WKScriptMessageHandler, W
                 else{self.alert("You’re up to date", "Dead Island 2 Workshop "+installed+" is the latest published version.")}
             case "available":
                 if obj["queued"] as? Bool == true{self.offerQueuedInstall(["status":"queued","version":obj["version"] ?? ""]);return}
-                let a=NSAlert();a.messageText="An update is available";a.informativeText="Version "+(obj["version"] as? String ?? "")+"\n\nDownload now? You can install it by quitting Workshop, or keep editing and install when you quit later.";a.addButton(withTitle:"Download Update");a.addButton(withTitle:"Later")
+                let a=NSAlert();a.messageText=self.L("An update is available");a.informativeText=self.L("Version ")+(obj["version"] as? String ?? "")+self.L("\n\nDownload now? You can install it by quitting Workshop, or keep editing and install when you quit later.");a.addButton(withTitle:self.L("Download Update"));a.addButton(withTitle:self.L("Later"))
                 if a.runModal() == .alertFirstButtonReturn{self.runUpdater("--queue"){r in self.offerQueuedInstall(r)}}
             case "busy":self.alert("Update check in progress", "Another check is already running. Please try again shortly.")
             default:
-                let a=NSAlert();a.messageText="Check for Updates";a.informativeText=(obj["message"] as? String ?? "Could not reach GitHub.")+"\n\nSee Help → Update Status for the last installation result.";a.addButton(withTitle:"Download in Browser");a.addButton(withTitle:"Close");if a.runModal() == .alertFirstButtonReturn{self.downloadUpdates()}
+                let a=NSAlert();a.messageText=self.L("Check for Updates");a.informativeText=(obj["message"] as? String ?? "Could not reach GitHub.")+self.L("\n\nSee Help → Update Status for the last installation result.");a.addButton(withTitle:self.L("Download in Browser"));a.addButton(withTitle:self.L("Close"));if a.runModal() == .alertFirstButtonReturn{self.downloadUpdates()}
             }
         }
     }
@@ -182,7 +197,7 @@ final class Workshop: NSObject, NSApplicationDelegate, WKScriptMessageHandler, W
         runUpdater("--status"){obj in
             let last=obj["last_update"] as? [String:Any] ?? [:]
             let text="Running: "+self.version+" at "+Bundle.main.bundleURL.path+"\nInstalled in Applications: "+(obj["installed"] as? String ?? "unknown")+"\nQueued: "+(obj["pending"] as? String ?? "none")+"\n\n"+(last["message"] as? String ?? obj["message"] as? String ?? "No installation result has been recorded.")
-            let a=NSAlert();a.messageText="Workshop Update Status";a.informativeText=text;a.addButton(withTitle:"Close");a.addButton(withTitle:"Open Update Folder")
+            let a=NSAlert();a.messageText=self.L("Workshop Update Status");a.informativeText=text;a.addButton(withTitle:self.L("Close"));a.addButton(withTitle:self.L("Open Update Folder"))
             if a.runModal() == .alertSecondButtonReturn{NSWorkspace.shared.open(FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/Dead Island 2 Workshop",isDirectory:true))}
         }
     }
@@ -226,7 +241,7 @@ final class Workshop: NSObject, NSApplicationDelegate, WKScriptMessageHandler, W
             let state=value as? [String:Any] ?? [:]
             if state["busy"] as? Bool == true{self.alert("Operation in progress", "Please wait for the current operation to finish before quitting.");return}
             if let count=state["dirty"] as? Int, count>0 {
-                let a=NSAlert();a.messageText="Quit Workshop?";a.informativeText="Edits are kept in memory. If you have not exported them, they will be discarded.";a.addButton(withTitle:"Keep Editing");a.addButton(withTitle:"Quit")
+                let a=NSAlert();a.messageText=self.L("Quit Workshop?");a.informativeText=self.L("Edits are kept in memory. If you have not exported them, they will be discarded.");a.addButton(withTitle:self.L("Keep Editing"));a.addButton(withTitle:self.L("Quit"))
                 if a.runModal() != .alertSecondButtonReturn{return}
             }
             self.reopenAfterUpdate=reopen;self.allowTermination=true;NSApp.terminate(nil)
@@ -238,7 +253,7 @@ final class Workshop: NSObject, NSApplicationDelegate, WKScriptMessageHandler, W
     }
     func windowShouldClose(_ sender: NSWindow)->Bool{quitApp();return false}
     func applicationWillTerminate(_ notification: Notification){startPendingUpdate(reopen:reopenAfterUpdate);worker?.terminate();if applicationLock >= 0 {flock(applicationLock, LOCK_UN);Darwin.close(applicationLock)};if let r=ready{try? FileManager.default.removeItem(at:r)};try? logHandle?.close()}
-    func alert(_ title:String,_ message:String){let a=NSAlert();a.messageText=title;a.informativeText=message;a.addButton(withTitle:"OK");a.runModal()}
+    func alert(_ title:String,_ message:String){let a=NSAlert();a.messageText=L(title);a.informativeText=L(message);a.addButton(withTitle:self.L("OK"));a.runModal()}
     func startServer(){
         guard let resources=Bundle.main.resourceURL else {alert("Unable to start","App resources are missing.");return}
         let installedPython=(try? String(contentsOf:resources.appendingPathComponent("PythonPath.txt"),encoding:.utf8))?.trimmingCharacters(in:.whitespacesAndNewlines)
@@ -275,12 +290,13 @@ final class Workshop: NSObject, NSApplicationDelegate, WKScriptMessageHandler, W
         }catch{alert("Workshop could not start",error.localizedDescription)}
     }
     func webView(_ webView:WKWebView,runOpenPanelWith parameters:WKOpenPanelParameters,initiatedByFrame frame:WKFrameInfo,completionHandler:@escaping ([URL]?)->Void){
-        let p=NSOpenPanel();p.canChooseDirectories=false;p.canChooseFiles=true;p.allowsMultipleSelection=false;p.message="Choose the save export or profile-name JSON file requested by Workshop."
+        let p=NSOpenPanel();p.canChooseDirectories=false;p.canChooseFiles=true;p.allowsMultipleSelection=false;p.message=L("Choose the save export or profile-name JSON file requested by Workshop.")
         p.beginSheetModal(for:window){r in if r == .OK, let url=p.url {self.sourcePaths.insert(url.resolvingSymlinksInPath().standardizedFileURL.path)};completionHandler(r == .OK ? p.urls:nil)}
     }
-    func webView(_ webView:WKWebView,runJavaScriptConfirmPanelWithMessage message:String,initiatedByFrame frame:WKFrameInfo,completionHandler:@escaping (Bool)->Void){let a=NSAlert();a.messageText=message;a.addButton(withTitle:"Continue");a.addButton(withTitle:"Cancel");completionHandler(a.runModal() == .alertFirstButtonReturn)}
+    func webView(_ webView:WKWebView,runJavaScriptConfirmPanelWithMessage message:String,initiatedByFrame frame:WKFrameInfo,completionHandler:@escaping (Bool)->Void){let a=NSAlert();a.messageText=message;a.addButton(withTitle:self.L("Continue"));a.addButton(withTitle:self.L("Cancel"));completionHandler(a.runModal() == .alertFirstButtonReturn)}
     func userContentController(_ userContentController:WKUserContentController,didReceive message:WKScriptMessage){
         guard let body=message.body as? [String:Any] else{return}
+        if body["action"] as? String == "languageChanged"{makeMenus();return}
         if body["action"] as? String == "declineAgreement"{allowTermination=true;NSApp.terminate(nil);return}
         if body["action"] as? String == "setupSite",let page=body["page"] as? String {
             let links=["home":"https://garlicsaves.com/","contribute":"https://garlicsaves.com/contribute"]
@@ -297,7 +313,7 @@ final class Workshop: NSObject, NSApplicationDelegate, WKScriptMessageHandler, W
             }.resume();return
         }
         guard body["action"] as? String == "export",let base=base,!exporting else{return}
-        let panel=NSSavePanel();panel.nameFieldStringValue=body["name"] as? String ?? "ue4savegame.ps4_Edited.sav";panel.message="Save a separate edited copy. Keep your original save backup.";panel.canCreateDirectories=true
+        let panel=NSSavePanel();panel.nameFieldStringValue=body["name"] as? String ?? "ue4savegame.ps4_Edited.sav";panel.message=L("Save a separate edited copy. Keep your original save backup.");panel.canCreateDirectories=true
         panel.beginSheetModal(for:window){r in
             guard r == .OK,let target=panel.url else{self.finish("Export canceled. Edits are still staged.");return}
             let backupRoot=self.backupDirectory().resolvingSymlinksInPath().standardizedFileURL.path.lowercased()

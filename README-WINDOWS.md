@@ -1,5 +1,14 @@
 # Dead Island 2 Workshop — Windows preview
 
+## English / Français
+
+Use **Language / Langue** at the top of Workshop or on the first-use agreement. The interface changes immediately and remembers your choice without changing saves, staged edits, credentials or presets. Windows native menus change after restarting Workshop. The French guide opens from Help when French is selected.
+
+Weapon, mod and perk names also have French display labels. Search accepts the original English name or the French display name; hovering a catalog name shows the original English reference. These are Workshop translations, with some publisher-confirmed names, not a complete verified copy of the game’s French localization. Custom profile/preset names, asset paths and IDs remain unchanged. External websites, detailed third-party errors and original license texts may remain in their original language.
+
+Windows startup now prepares bundled DLLs and records the actual exception in **windows-startup.log** beside the app’s settings. A component-loading error does not by itself prove WebView2 is missing. This update still needs testing on the affected user’s PC.
+
+
 ## First use, credits and risks
 
 On first launch, read the Experimental Use Agreement, check the acknowledgment box and choose **I Agree & Continue**, or quit. Workshop stores only an acceptance flag, agreement version/hash and time locally; there is no registration or central user list. Ordinary updates remember acceptance. **Help → Usage Agreement & Risks** reopens the notice; **Help → Credits & Licenses** opens named credits, reference links and license boundaries.

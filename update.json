@@ -1,6 +1,6 @@
 {
-  "version": "0.25.0",
-  "path": "downloads/Dead-Island-2-Workshop-Mac-0.25.0.zip",
-  "sha256": "61da22fcbf06c509e75cfe23a1d922ae10bcc585d61e622c48abf61f6d642ef8",
-  "notes": "First-use guided setup for GarlicSaves accounts, worker keys and USB saves; secure key saving/testing and a Save Wizard alternative. Help can reopen setup. Explains that job access requires separate GarlicSaves permission."
+  "version": "0.26.0",
+  "path": "downloads/Dead-Island-2-Workshop-Mac-0.26.0.zip",
+  "sha256": "231dd723edd2b5598237d9cc73de79bd5749729b54bd0f9f4a320fccbbfcc231",
+  "notes": "English/French interface and guided setup with a remembered language choice. French help and perk summaries. Improved Windows runtime preparation and startup diagnostics; existing save data and credentials are preserved."
 }

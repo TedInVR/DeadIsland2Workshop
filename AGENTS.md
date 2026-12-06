@@ -29,3 +29,7 @@ Creation and duplication may target the existing Account LostAndFound and LostAn
 ## First-use setup
 
 Offer Guide Me after initial agreement acceptance; do not interrupt returning users on startup. GarlicSaves setup explains account creation, Contribute worker-key generation, secure local saving, connection testing and USB selection. Never call a connection test proof of job-creation permission: GarlicSaves may require administrators to enable general save-job API access. Setup must never upload a save. Browser shortcuts accept only named, allowlisted public setup pages.
+
+## Language support
+
+Maintain English/French display labels, French guides and first-use setup. Language switching must preserve staged edits, IDs, serialized values, custom profile/preset names and credentials. Search supports both catalog languages. Do not claim all French catalog names match official game localization without verification.
