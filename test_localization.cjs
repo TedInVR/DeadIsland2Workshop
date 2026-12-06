@@ -40,7 +40,7 @@ const tick=()=>new Promise(r=>setImmediate(r));
   assert.equal(w.localStorage.getItem('workshop-language'),'en');
   assert(calls.filter(c=>c.endpoint==='language').length===2);assert(!calls.some(c=>/service-(encrypt|decrypt|resign)/.test(c.endpoint)));
   const embedded=JSON.parse(d.querySelector('#fr-catalog').textContent);assert.deepEqual(embedded,JSON.parse(fs.readFileSync('fr.json','utf8')));
-  assert.equal(embedded[fs.readFileSync('USAGE_TERMS.md','utf8')],fs.readFileSync('USAGE_TERMS-fr.md','utf8'));
+  assert.equal(embedded[fs.readFileSync('USAGE_TERMS.md','utf8').replace(/\r\n/g,'\n')],fs.readFileSync('USAGE_TERMS-fr.md','utf8').replace(/\r\n/g,'\n'));
   console.log('French switching, dynamic messages, confirmations, preferences, catalog parity and payload preservation passed');
  }finally{dom.window.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
